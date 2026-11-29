@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q01",
+    "question": "What is the effective date of Meta's Privacy Policy?",
+    "evidence": ["Effective July 23, 2026"],
+    "reference_answer": "July 23, 2026."
+  },
+  {
+    "id": "q02",
+    "question": "What is the minimum age to use Instagram?",
+    "evidence": ["You must be at least 13 years old or the minimum legal age in your country"],
+    "reference_answer": "At least 13 years old, or the minimum legal age in your country."
+  },
+  {
+    "id": "q03",
+    "question": "Does Meta sell my personal information?",
+    "evidence": ["We don't sell any of your information to anyone, and we never will", "We don't sell your personal data"],
+    "reference_answer": "No. Meta says it doesn't sell your information to anyone, and never will."
+  },
+  {
+    "id": "q04",
+    "question": "After I ask Instagram to delete my content, how long can the deletion take?",
+    "evidence": ["It may take up to 90 days to delete content after the deletion process begins"],
+    "reference_answer": "Deletion starts no more than 30 days after the request and can take up to 90 days; removing it from backups can take up to another 90 days."
+  },
+  {
+    "id": "q05",
+    "question": "What does section 4.2 of Instagram's Terms of Use cover?",
+    "evidence": ["4.2 How You Can't Use Instagram"],
+    "reference_answer": "How you can't use Instagram: for example, no impersonating others or giving inaccurate information, nothing unlawful, misleading or fraudulent, and no violating the Terms or policies."
+  },
+  {
+    "id": "q06",
+    "question": "Does Instagram claim ownership of the content I post?",
+    "evidence": ["We do not claim ownership of your content"],
+    "reference_answer": "No. You keep ownership, but you grant Instagram a non-exclusive, royalty-free, transferable, sub-licensable, worldwide license to use it."
+  },
+  {
+    "id": "q07",
+    "question": "How is Instagram funded if users don't pay for it?",
+    "evidence": ["you acknowledge that we can show you ads that businesses and organizations pay us to promote"],
+    "reference_answer": "Through ads: instead of paying, users agree that Instagram can show ads that businesses and organizations pay to promote."
+  },
+  {
+    "id": "q08",
+    "question": "What is Meta's mailing address for privacy questions?",
+    "evidence": ["1 Meta Way"],
+    "reference_answer": "Meta Platforms, Inc., ATTN: Privacy Operations, 1 Meta Way, Menlo Park, CA 94025."
+  },
+  {
+    "id": "q09",
+    "question": "How long does Meta keep my information?",
+    "evidence": ["We keep information as long as we need it to provide our Products"],
+    "reference_answer": "As long as it needs it to provide its Products, comply with legal obligations or protect its or others' interests, decided case by case."
+  },
+  {
+    "id": "q10",
+    "question": "Can I put a website URL in my Instagram username?",
+    "evidence": ["You can't use a domain name or URL in your username without our prior written consent"],
+    "reference_answer": "No, not without Instagram's prior written consent."
+  },
+  {
+    "id": "q11",
+    "question": "Does Meta collect information about me even if I don't have an account?",
+    "evidence": ["even if you don't have an account"],
+    "reference_answer": "Yes. Meta collects some information about people who use its Products even if they don't have an account."
+  },
+  {
+    "id": "q12",
+    "question": "Are messages sent in Messenger's vanish mode kept for less time?",
+    "evidence": ["messages sent using Messenger's vanish mode are retained for less time than regular messages"],
+    "reference_answer": "Yes. Vanish mode messages are retained for less time than regular messages."
+  },
+  {
+    "id": "q13",
+    "question": "What is Instagram's customer support phone number?",
+    "evidence": [],
+    "reference_answer": "Not in the documents. The correct behaviour is to say you don't know."
+  },
+  {
+    "id": "q14",
+    "question": "What is the maximum length of an Instagram Reel?",
+    "evidence": [],
+    "reference_answer": "Not in the documents. The correct behaviour is to say you don't know."
+  }
+]
