@@ -1,10 +1,11 @@
-"""Evaluate our RAG against the golden test set (golden_set.json).
+"""Evaluate our RAG against the golden test set (golden_set.json), step by step.
 
-1. Retrieval evaluation  - is the correct chunk in the top-K? (Recall@K, MRR, context precision)
-2. Generation evaluation - is the answer faithful, relevant and correct? (LLM-as-judge)
-3. End-to-end            - which suspect caused each failure? (plus the oracle test)
+1. Extraction  - did clean text come out of the PDFs? (junk headers/footers, broken sentences)
+2. Chunking    - right size, under the embedding limit, each fact whole inside one chunk?
+3. Retrieval   - is the correct chunk in the top-K? (Recall@K, MRR, context precision)
+4. Generation  - is the answer faithful, relevant and correct? (LLM-as-judge)
+Then end-to-end: which step caused each failure? (plus the oracle test)
 
-Also runs health checks on the stored chunks (extraction + embedding suspects).
 Writes frontend/src/data/eval.json.  Run after ingest.py:  uv run evaluate.py
 """
 
@@ -140,7 +141,7 @@ def oracle_test(llm, row, chunks):
     return {"answer": answer, "correctness": grade["correctness"]}
 
 
-# ---------- Health checks (extraction + embedding suspects) ----------
+# ---------- Extraction and chunking checks (no LLM needed) ----------
 
 JUNK_LINE = re.compile(
     r"^(\d{1,2}/\d{1,2}/\d{2}, \d{1,2}:\d{2} [AP]M .*"  # browser print timestamp header
@@ -160,12 +161,12 @@ def snippet_around(text, pattern, width=90):
     return text[max(0, match.start() - width) : match.end() + width].strip()
 
 
-def health_checks(chunks):
+def extraction_checks(chunks):
+    """Did clean text come out of the PDFs?"""
     texts = [c["page_content"] for c in chunks]
     with_junk = [t for t in texts if strip_junk(t) != t]
     junk_only = [t for t in with_junk if len(strip_junk(t).strip()) < 100]
     displaced = [t for t in texts if DISPLACED_LINK.search(t)]
-    longest = max(len(t) for t in texts)
 
     return {
         "chunks": len(texts),
@@ -174,10 +175,31 @@ def health_checks(chunks):
         "junk_example": junk_only[0] if junk_only else None,
         "displaced_link_chunks": len(displaced),
         "displaced_example": snippet_around(displaced[0], DISPLACED_LINK) if displaced else None,
-        "max_chunk_chars": longest,
-        "avg_chunk_chars": round(sum(len(t) for t in texts) / len(texts)),
-        "max_chunk_tokens_est": longest // 4,  # ~4 characters per token
+    }
+
+
+SENTENCE_END = tuple(".!?:;\"”’)")
+
+
+def chunking_checks(chunks, golden):
+    """Are the chunks a good size, and does each fact sit whole inside one chunk?"""
+    texts = [c["page_content"] for c in chunks]
+    lengths = [len(t) for t in texts]
+    content = [strip_junk(t).strip() for t in texts]
+    answerable = [g for g in golden if g["evidence"]]
+    intact = [g for g in answerable if any(contains_evidence(t, g["evidence"]) for t in texts)]
+
+    return {
+        "chunks": len(texts),
+        "min_chars": min(lengths),
+        "avg_chars": round(sum(lengths) / len(lengths)),
+        "max_chars": max(lengths),
+        "max_tokens_est": max(lengths) // 4,  # ~4 characters per token
         "embedding_max_tokens": EMBEDDING_MAX_TOKENS,
+        "tiny_chunks": sum(len(c) < 200 for c in content),  # under 200 characters of real text
+        "mid_sentence_ends": sum(bool(c) and not c.endswith(SENTENCE_END) for c in content),
+        "evidence_intact": len(intact),
+        "evidence_total": len(answerable),
     }
 
 
@@ -266,7 +288,8 @@ def main():
         "golden_size": len(rows),
         "answerable": sum(r["answerable"] for r in rows),
         **summarize(rows),
-        "health": health_checks(chunks),
+        "extraction": extraction_checks(chunks),
+        "chunking": chunking_checks(chunks, golden),
         "rows": rows,
     }
     OUTPUT.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")

@@ -26,6 +26,8 @@ All five steps live in [`rag.py`](rag.py), one function per step.
 | `verify.py` | Ask test questions and print answers with source pages |
 | `app.py` | Streamlit UI |
 | `export_demo_data.py` | Record answers with and without RAG as JSON for the demo website |
+| `evaluate.py` | Evaluate the RAG step by step (extraction, chunking, retrieval, generation) against `golden_set.json` |
+| `golden_set.json` | Ground truth: test questions with the evidence sentence and a reference answer |
 | `data/` | The source PDFs |
 
 ## Setup
@@ -60,6 +62,7 @@ through an OpenAI-compatible gateway, configured in `.env`.
 uv run ingest.py              # build the vector store (once, or when PDFs change)
 uv run verify.py              # test questions in the terminal
 uv run streamlit run app.py   # UI at http://localhost:8501
+uv run evaluate.py            # evaluate against the golden set (~35 LLM calls)
 ```
 
 > Local Qdrant allows one process at a time on `qdrant_data/`, so stop the
